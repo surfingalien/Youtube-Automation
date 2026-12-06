@@ -1,0 +1,17 @@
+1. I ran my channel with zero humans (87)
+2. 41 AI agents took over my YouTube (92)
+3. What happens when AI runs your channel (85)
+4. My channel for 30 days, zero humans (89)
+5. I let AI agents run my entire channel (94)
+6. The experiment: YouTube with zero humans (83)
+7. 30 days of AI-only content creation (91)
+8. How AI changed my channel forever (88)
+9. I handed my channel to 41 AIs (90)
+10. The truth about AI-run YouTube channels (86)
+11. What AI really does to content creation (84)
+12. My 30-day experiment with AI agents (93)
+
+## Top 3
+1. I let AI agents run my entire channel (94)
+2. 41 AI agents took over my YouTube (92)
+3. My 30-day experiment with AI agents (93)

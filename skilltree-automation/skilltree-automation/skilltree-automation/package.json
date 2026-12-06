@@ -1,0 +1,19 @@
+{
+  "name": "skilltree-automation",
+  "version": "1.0.0",
+  "description": "SkillTree — a YouTube channel run by 41 AI agents, with human approval gates. Zero dependencies.",
+  "private": true,
+  "type": "commonjs",
+  "bin": { "skilltree": "./skilltree.js" },
+  "scripts": {
+    "init": "node skilltree.js init",
+    "run": "node skilltree.js run",
+    "demo": "node skilltree.js init && node skilltree.js run --auto && node skilltree.js dashboard",
+    "status": "node skilltree.js status",
+    "approve": "node skilltree.js approve",
+    "dashboard": "node skilltree.js dashboard"
+  },
+  "engines": { "node": ">=16" },
+  "dependencies": {},
+  "license": "MIT"
+}

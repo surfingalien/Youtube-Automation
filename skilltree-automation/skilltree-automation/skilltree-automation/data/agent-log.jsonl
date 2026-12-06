@@ -1,0 +1,57 @@
+{"ts":1795887502063,"t":"17:38","agent":"outline-finder","action":"outlines.md (llm)","status":"done"}
+{"ts":1795887502063,"t":"17:38","agent":"trend-finder","action":"trends.md (sim)","status":"done"}
+{"ts":1795887502063,"t":"17:38","agent":"comment-miner","action":"questions.md (sim)","status":"done"}
+{"ts":1795887502063,"t":"17:38","agent":"competitor-watcher","action":"competitors.md (sim)","status":"done"}
+{"ts":1795887502063,"t":"17:38","agent":"gap-finder","action":"gaps.md (sim)","status":"done"}
+{"ts":1795887502064,"t":"17:38","agent":"skilltree","action":"gate opened — pick the next video","status":"wait"}
+{"ts":1795887502064,"t":"17:38","agent":"idea-scorer","action":"pick-video gate — pick the next video (sim)","status":"wait"}
+{"ts":1795887502064,"t":"17:38","agent":"brand-finder","action":"brands.md (sim)","status":"done"}
+{"ts":1795887504978,"t":"17:38","agent":"skilltree","action":"gate opened — approve the sponsor pitch","status":"wait"}
+{"ts":1795887504978,"t":"17:38","agent":"pitch-writer","action":"approve-sponsor gate — approve the sponsor pitch (llm)","status":"wait"}
+{"ts":1795887509046,"t":"17:38","agent":"skilltree","action":"video created — \"Untitled experiment\" (vid-001)","status":"done"}
+{"ts":1795887509046,"t":"17:38","agent":"human","action":"approved — pick the next video","status":"approved"}
+{"ts":1795887516843,"t":"17:38","agent":"skilltree","action":"gate opened — pick the title (vid-001)","status":"wait"}
+{"ts":1795887516843,"t":"17:38","agent":"title-writer","action":"approve-title gate — pick the title (llm)","status":"wait"}
+{"ts":1795887529305,"t":"17:38","agent":"skilltree","action":"gate opened — approve the script draft (vid-001)","status":"wait"}
+{"ts":1795887529305,"t":"17:38","agent":"script-writer","action":"approve-script gate — approve the script draft (llm)","status":"wait"}
+{"ts":1795887552660,"t":"17:39","agent":"human","action":"approved — approve the sponsor pitch","status":"approved"}
+{"ts":1795887552660,"t":"17:39","agent":"human","action":"approved — pick the title (vid-001)","status":"approved"}
+{"ts":1795887552660,"t":"17:39","agent":"human","action":"approved — approve the script draft (vid-001)","status":"approved"}
+{"ts":1795887552690,"t":"17:39","agent":"contract-reader","action":"contract.md (sim)","status":"done"}
+{"ts":1795887552690,"t":"17:39","agent":"deal-tracker","action":"deals.md (sim)","status":"done"}
+{"ts":1795887552690,"t":"17:39","agent":"invoice-chaser","action":"invoices.md (sim)","status":"done"}
+{"ts":1795887554335,"t":"17:39","agent":"hook-writer","action":"vid-001 · hooks.md (llm)","status":"done"}
+{"ts":1795887554336,"t":"17:39","agent":"story-editor","action":"vid-001 · script-final.md (sim)","status":"done"}
+{"ts":1795887554336,"t":"17:39","agent":"fact-checker","action":"vid-001 · fact-check.md (sim)","status":"done"}
+{"ts":1795887554336,"t":"17:39","agent":"retention-editor","action":"vid-001 · retention-notes.md (sim)","status":"done"}
+{"ts":1795887554336,"t":"17:39","agent":"caption-maker","action":"vid-001 · captions.md (sim)","status":"done"}
+{"ts":1795887557648,"t":"17:39","agent":"thumbnail-maker","action":"vid-001 · thumb-brief.md (llm)","status":"done"}
+{"ts":1795887557649,"t":"17:39","agent":"text-checker","action":"vid-001 · text-check.md (sim)","status":"done"}
+{"ts":1795887557649,"t":"17:39","agent":"frame-picker","action":"vid-001 · frames.md (sim)","status":"done"}
+{"ts":1795887557649,"t":"17:39","agent":"paginator","action":"vid-001 · chapters-draft.md (sim)","status":"done"}
+{"ts":1795887557649,"t":"17:39","agent":"ab-tester","action":"vid-001 · ab-plan.md (sim)","status":"done"}
+{"ts":1795887564357,"t":"17:39","agent":"description-writer","action":"vid-001 · description.md (llm)","status":"done"}
+{"ts":1795887564357,"t":"17:39","agent":"skilltree","action":"gate opened — you hit record (vid-001)","status":"wait"}
+{"ts":1795887570607,"t":"17:39","agent":"human","action":"approved — you hit record (vid-001)","status":"approved"}
+{"ts":1795887570640,"t":"17:39","agent":"rough-cutter","action":"vid-001 · rough-cut.md (sim)","status":"done"}
+{"ts":1795887570641,"t":"17:39","agent":"pause-cutter","action":"vid-001 · edl.md (sim)","status":"done"}
+{"ts":1795887570641,"t":"17:39","agent":"b-roll-finder","action":"vid-001 · broll.md (sim)","status":"done"}
+{"ts":1795887570641,"t":"17:39","agent":"music-picker","action":"vid-001 · music.md (sim)","status":"done"}
+{"ts":1795887570641,"t":"17:39","agent":"sound-balancer","action":"vid-001 · sound.md (sim)","status":"done"}
+{"ts":1795887570641,"t":"17:39","agent":"caption-syncer","action":"vid-001 · srt.md (sim)","status":"done"}
+{"ts":1795887577045,"t":"17:39","agent":"clip-finder","action":"vid-001 · clips.md (llm)","status":"done"}
+{"ts":1795887577046,"t":"17:39","agent":"skilltree","action":"gate opened — approve the shorts batch (vid-001)","status":"wait"}
+{"ts":1795887577046,"t":"17:39","agent":"clip-cutter","action":"approve-shorts gate — approve the shorts batch (sim)","status":"wait"}
+{"ts":1795887577046,"t":"17:39","agent":"vertical-reframer","action":"vid-001 · reframe-notes.md (sim)","status":"done"}
+{"ts":1795887577046,"t":"17:39","agent":"trend-sniffer","action":"vid-001 · shorts-trends.md (sim)","status":"done"}
+{"ts":1795887577046,"t":"17:39","agent":"chapters-writer","action":"vid-001 · chapters-final.md (sim)","status":"done"}
+{"ts":1795887577047,"t":"17:39","agent":"end-screen-setter","action":"vid-001 · endscreens.md (sim)","status":"done"}
+{"ts":1795887577047,"t":"17:39","agent":"export-checker","action":"vid-001 · export-check.md (sim)","status":"done"}
+{"ts":1795887577047,"t":"17:39","agent":"skilltree","action":"gate opened — approve the upload (vid-001)","status":"wait"}
+{"ts":1795887577047,"t":"17:39","agent":"upload-scheduler","action":"approve-upload gate — approve the upload (sim)","status":"wait"}
+{"ts":1795887581026,"t":"17:39","agent":"human","action":"approved — approve the shorts batch (vid-001)","status":"approved"}
+{"ts":1795887581026,"t":"17:39","agent":"skilltree","action":"vid-001 is LIVE — published with your yes","status":"done"}
+{"ts":1795887581026,"t":"17:39","agent":"human","action":"approved — approve the upload (vid-001)","status":"approved"}
+{"ts":1795887581058,"t":"17:39","agent":"hook-trimmer","action":"vid-001 · hook-trims.md (sim)","status":"done"}
+{"ts":1795887598405,"t":"17:39","agent":"comment-replier","action":"vid-001 · comment-replies.md (llm)","status":"done"}
+{"ts":1795887598406,"t":"17:39","agent":"cross-poster","action":"vid-001 · crosspost.md (sim)","status":"done"}

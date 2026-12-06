@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillTree — The YouTube Channel Run By 41 AI Agents</title>
+<style>
+:root{
+  --bg:#060a11; --panel:#0c1320; --card:#0f1724; --row:#151f2f; --row2:#1a2638;
+  --line:rgba(148,163,184,.12); --txt:#e7edf6; --mut:#93a1b5; --dim:#5f6c80;
+  --ideas:#5aa2ff; --scripts:#f0883e; --thumbs:#b18aff; --edit:#37d9a0;
+  --shorts:#f66f6f; --pub:#e8c542; --spon:#fb7185; --know:#c9d4e3;
+  --done:#3adca5; --wait:#f2b64c;
+  --serif:Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  background-image:
+    linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  color:var(--txt);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,'Helvetica Neue',Arial,sans-serif;
+  overflow-x:hidden;
+}
+.page{max-width:1160px;margin:0 auto;padding:26px clamp(12px,3vw,28px) 40px}
+svg.ic{display:inline-block;vertical-align:middle;flex:none}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:18px 0 26px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px}
+.hero-icons{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3.5vw,30px);margin:26px 0 20px}
+.hero-icons .hicon{width:clamp(34px,6vw,52px);height:clamp(34px,6vw,52px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.hero-icons .hicon svg{width:100%;height:100%}
+.hero-icons .hicon.spark{margin-bottom:6px}
+h1{font-size:clamp(29px,6.2vw,54px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.hero-sub{margin-top:14px;color:var(--mut);font-size:clamp(13px,1.9vw,15.5px);max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ---------- sections ---------- */
+.panel{background:var(--panel);border:1px solid rgba(148,163,184,.08);border-radius:18px;padding:clamp(14px,2.6vw,22px);margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.num{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 7px;border-radius:8px;background:var(--row);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--mut)}
+.sec-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.sec-head .cap{color:var(--dim);font-size:12.5px}
+
+/* ---------- 01 tools chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--row);border:1px solid rgba(148,163,184,.09);border-radius:10px;padding:8px 13px 8px 9px;font-size:13px;font-weight:600;color:#dbe3ef}
+.chip svg{width:16px;height:16px}
+.chip:hover{border-color:rgba(148,163,184,.22)}
+
+/* ---------- tree section ---------- */
+#treeSection{display:grid;grid-template-columns:minmax(220px,264px) minmax(0,1fr) minmax(220px,264px);grid-template-rows:auto auto auto auto auto;gap:16px;margin-top:22px}
+#card-scripts{grid-area:1/2;justify-self:center;width:min(100%,330px)}
+#card-ideas{grid-area:2/1}
+#card-thumbs{grid-area:2/3}
+.tree-center{grid-area:3/2;min-width:0;position:relative;width:100%;max-width:620px;aspect-ratio:1/1;margin:0 auto}
+#card-spon{grid-area:3/1;align-self:center}
+#card-edit{grid-area:3/3;align-self:center}
+#card-pub{grid-area:4/1}
+#card-know{grid-area:4/3}
+#card-shorts{grid-area:5/2;justify-self:center;width:min(100%,330px)}
+#tree{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.ghost{position:absolute;font-size:10.5px;color:#9db0c8;opacity:.09;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .5s,color .5s;letter-spacing:.02em}
+.ghost.on{opacity:.55}
+.gnode{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,6vw,36px);height:clamp(28px,6vw,36px);border-radius:50%;background:rgba(9,14,22,.92);border:1.5px solid var(--c);color:var(--c);font-size:clamp(10px,1.8vw,12px);font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:box-shadow .3s,transform .3s;padding:0}
+.gnode:hover{transform:translate(-50%,-50%) scale(1.12)}
+.gnode.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent),0 0 18px color-mix(in srgb,var(--c) 55%,transparent);transform:translate(-50%,-50%) scale(1.12)}
+.glabel{position:absolute;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(10px,1.9vw,15px);letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#cfd8e6;opacity:.75;cursor:pointer;white-space:nowrap;transition:color .4s,opacity .4s,text-shadow .4s;padding:4px;user-select:none}
+.glabel.on{color:var(--c);opacity:1;text-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+
+/* ---------- department cards ---------- */
+.dept{background:var(--card);border:1px solid rgba(148,163,184,.10);border-radius:15px;padding:12px;cursor:pointer;transition:border-color .35s,box-shadow .35s,transform .35s}
+.dept:hover{border-color:rgba(148,163,184,.25)}
+.dept-head{display:flex;align-items:center;gap:8px}
+.dept-dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent)}
+.dept-name{font-size:13px;font-weight:800;letter-spacing:.04em}
+.dept-count{margin:5px 0 9px 16px;font-size:12px;font-weight:700;color:var(--c)}
+.dept-cap{margin:5px 0 9px 16px;font-size:11.5px;color:var(--mut)}
+.arow{display:flex;align-items:center;gap:9px;background:var(--row);border:1px solid rgba(148,163,184,.07);border-radius:9px;padding:7px 10px;margin-top:7px;font-size:12.5px;font-weight:600;color:#dde5f1;transition:background .25s}
+.arow svg{width:15px;height:15px}
+.arow:hover{background:var(--row2)}
+.amore{margin-top:8px;margin-left:2px;border:1px dashed rgba(148,163,184,.22);border-radius:9px;padding:6px 10px;font-size:11.5px;color:var(--dim);display:inline-block}
+.dept.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 26px color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-2px)}
+
+/* ---------- 02 stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{position:relative;background:var(--row);border:1px solid rgba(148,163,184,.07);border-radius:12px;padding:12px 13px}
+.stat .lab{font-size:12px;color:var(--mut);font-weight:600;padding-right:30px}
+.stat .val{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin-top:3px}
+.stat .sic{position:absolute;top:10px;right:10px}
+.stat .sic svg{width:16px;height:16px}
+
+/* ---------- 03 waits ---------- */
+.waits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wait{position:relative;background:var(--row);border:1px solid rgba(148,163,184,.07);border-radius:12px;padding:13px 46px 13px 14px}
+.wait .t{font-size:14px;font-weight:800}
+.wait .c{font-size:12px;color:var(--mut);margin-top:3px}
+.wait .wic{position:absolute;top:50%;right:12px;transform:translateY(-50%)}
+.wait .wic svg{width:19px;height:19px}
+.wait.urgent{border-color:rgba(242,182,76,.35);box-shadow:0 0 0 1px rgba(242,182,76,.25)}
+.wait .cmd{margin-top:8px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:var(--wait);background:rgba(242,182,76,.08);border:1px dashed rgba(242,182,76,.3);border-radius:8px;padding:5px 8px;cursor:pointer;user-select:all}
+.wait .cmd:hover{background:rgba(242,182,76,.16)}
+.allclear{grid-column:1/-1;text-align:center;padding:26px;color:var(--done);font-weight:800;font-size:15px}
+.allclear svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.allclear .sub{display:block;margin-top:6px;color:var(--dim);font-size:12px;font-weight:600}
+
+/* ---------- 04 log ---------- */
+.log-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(242,182,76,.1);border:1px solid rgba(242,182,76,.3);color:var(--wait);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px}
+.log-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--wait);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.log-rows{display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px;background:var(--row);border:1px solid rgba(148,163,184,.07);border-radius:10px;padding:9px 13px;font-size:13px}
+.lrow .lt{font-variant-numeric:tabular-nums;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:var(--dim)}
+.lrow .la{font-weight:800;font-size:12.5px}
+.lrow .lx{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ls{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.lrow .ls.done{color:var(--done)}
+.lrow .ls.wait{color:var(--wait)}
+.lrow .ls.approved{color:var(--done)}
+.lrow .ls .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.appr{background:transparent;border:1px solid rgba(242,182,76,.45);color:var(--wait);font-weight:700;font-size:11.5px;line-height:1;border-radius:8px;padding:5px 11px;cursor:pointer;transition:background .2s}
+.appr:hover{background:rgba(242,182,76,.14)}
+.log-badge.ok{background:rgba(58,220,165,.1);border-color:rgba(58,220,165,.32);color:var(--done)}
+.log-badge.ok .pulse{background:var(--done);animation:none}
+.lrow.new{animation:slidein .45s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.log-hint{margin-top:10px;color:var(--dim);font-size:11.5px}
+.log-hint code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:var(--mut);background:var(--row2);border-radius:6px;padding:2px 7px}
+
+/* ---------- 05 workflows ---------- */
+.wf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wf-col{background:var(--row);border:1px solid rgba(148,163,184,.07);border-radius:12px;padding:11px}
+.wf-dir{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;font-weight:700;margin-bottom:4px}
+.wf-file{display:block;width:100%;text-align:left;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#c3cedd;background:var(--row2);border:1px solid transparent;border-radius:8px;padding:6px 9px;margin-top:6px;cursor:pointer;transition:border-color .2s,color .2s}
+.wf-file:hover{border-color:rgba(148,163,184,.3);color:#fff}
+.wf-note{margin-top:12px;color:var(--dim);font-size:11.5px}
+
+/* ---------- 06 connected ---------- */
+.conn{display:flex;flex-wrap:wrap;gap:9px}
+.conn .ct{width:44px;height:44px;border-radius:11px;background:var(--row);border:1px solid rgba(148,163,184,.08);display:flex;align-items:center;justify-content:center}
+.conn .ct svg{width:21px;height:21px}
+.conn .ct:hover{border-color:rgba(148,163,184,.28)}
+
+footer{margin-top:30px;text-align:center;color:var(--dim);font-size:12px}
+footer .fbrand{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--mut);font-size:13px}
+footer .fbrand svg{width:15px;height:15px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(3,6,12,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal-box{background:#0f1724;border:1px solid rgba(148,163,184,.18);border-radius:16px;max-width:540px;width:100%;max-height:84vh;overflow:auto;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:flex-start;gap:10px}
+.modal-head h3{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:15px}
+.modal-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-top:4px}
+.modal-x{margin-left:auto;background:var(--row);border:1px solid var(--line);color:var(--mut);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;flex:none}
+.modal-x:hover{color:#fff}
+.modal-meta{color:var(--dim);font-size:12px;margin-top:10px}
+.modal-box ol{margin:14px 0 4px 20px;display:flex;flex-direction:column;gap:9px}
+.modal-box li{color:#d7dfee;font-size:13.5px;line-height:1.55}
+.modal-box li b{color:#fff}
+.modal-foot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,.1);color:var(--dim);font-size:11.5px}
+.modal-h4{margin-top:16px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.modal-h4+.modal-box li{font-size:12.5px;color:#b9c4d6}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:#0f1724;border:1px solid rgba(148,163,184,.25);color:var(--txt);border-radius:11px;padding:10px 16px;font-weight:700;font-size:12.5px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;max-width:88vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  #treeSection{display:flex;flex-direction:column}
+  .tree-center{order:2;max-width:460px}
+  #card-scripts{order:1;width:100%}
+  #card-ideas{order:4}
+  #card-thumbs{order:5}
+  #card-spon{order:6}
+  #card-edit{order:7}
+  #card-pub{order:8}
+  #card-know{order:9}
+  #card-shorts{order:3;width:100%}
+  .tree-wrap{max-width:460px}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .waits{grid-template-columns:1fr}
+  .wf-grid{grid-template-columns:1fr}
+  .lrow{grid-template-columns:auto 1fr auto;grid-auto-rows:auto}
+  .lrow .lt{grid-row:1}.lrow .la{grid-row:1}.lrow .ls{grid-row:1}
+  .lrow .lx{grid-column:1/-1;grid-row:2;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="brand"><span data-icon="spark"></span>SkillTree</div>
+    <div class="hero-icons">
+      <span class="hicon spark" data-icon="spark"></span>
+      <span class="hicon" data-icon="youtube"></span>
+      <span class="hicon" data-icon="bars"></span>
+      <span class="hicon" data-icon="notion"></span>
+    </div>
+    <h1>The YouTube Channel<br>Run By 41 AI Agents</h1>
+    <p class="hero-sub">You hit record. Forty-one agents do every other job — and nothing goes live without your yes. This dashboard is generated from the real pipeline state.</p>
+  </header>
+
+  <!-- ===================== 01 TOOLS ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">01</span><h2>What the channel runs on</h2><span class="cap">everything you already use</span></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <!-- ===================== TREE ===================== -->
+  <section id="treeSection">
+    <div class="dept" data-dept="scripts" id="card-scripts" style="--c:var(--scripts)"></div>
+    <div class="dept" data-dept="ideas" id="card-ideas" style="--c:var(--ideas)"></div>
+    <div class="dept" data-dept="thumbs" id="card-thumbs" style="--c:var(--thumbs)"></div>
+    <div class="tree-center" id="treeWrap">
+      <canvas id="tree"></canvas>
+    </div>
+    <div class="dept" data-dept="spon" id="card-spon" style="--c:var(--spon)"></div>
+    <div class="dept" data-dept="edit" id="card-edit" style="--c:var(--edit)"></div>
+    <div class="dept" data-dept="pub" id="card-pub" style="--c:var(--pub)"></div>
+    <div class="dept" data-dept="know" id="card-know" style="--c:var(--know)"></div>
+    <div class="dept" data-dept="shorts" id="card-shorts" style="--c:var(--shorts)"></div>
+  </section>
+
+  <!-- ===================== 02 STATS ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">02</span><h2>Yesterday</h2><span class="cap" id="statsCap">live from data/state.json</span></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- ===================== 03 WAITS FOR YOU ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">03</span><h2>Waits for you</h2><span class="cap">nothing goes live without your yes</span></div>
+    <div class="waits" id="waits"></div>
+  </section>
+
+  <!-- ===================== 04 AGENT LOG ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">04</span><h2>Agent log</h2><span class="cap">real entries from data/agent-log.jsonl</span><span class="log-badge" id="logBadge"><span class="pulse"></span><span id="logBadgeTxt">…</span></span></div>
+    <div class="log-rows" id="logRows"></div>
+    <div class="log-hint">Approve from the terminal: <code>node skilltree.js approve</code> lists the queue, <code>node skilltree.js approve &lt;type&gt;</code> passes a gate, then <code>node skilltree.js run</code>. Regenerate this page with <code>node skilltree.js dashboard</code>.</div>
+  </section>
+
+  <!-- ===================== 05 WORKFLOWS ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">05</span><h2>Documented workflows</h2><span class="cap">41, one per agent — the real files in agents/</span></div>
+    <div class="wf-grid" id="wfGrid"></div>
+    <div class="wf-note">Every agent reads its own .md file before it works. Change the file, the agent changes its behavior. Click a file to read it.</div>
+  </section>
+
+  <!-- ===================== 06 CONNECTED ===================== -->
+  <section class="panel">
+    <div class="sec-head"><span class="num">06</span><h2>Connected</h2><span class="cap">where the agents work</span></div>
+    <div class="conn" id="conn"></div>
+  </section>
+
+  <footer>
+    <div class="fbrand"><span data-icon="spark"></span>SkillTree</div>
+    <div style="margin-top:6px">Forty-one agents. One human. Nothing goes live without your yes.</div>
+    <div id="footMeta" style="margin-top:8px"></div>
+  </footer>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">agent.md</h3>
+        <span class="modal-tag" id="modalTag">scripts/</span>
+      </div>
+      <button class="modal-x" id="modalX" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <ol id="modalSteps"></ol>
+    <div class="modal-h4" id="modalGh" style="display:none">Guardrails</div>
+    <ol id="modalGuards" style="display:none"></ol>
+    <div class="modal-foot" id="modalFoot">One of 41 documented workflows · the human approves every result.</div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script id="st-data">window.__ST__={"generatedAt":"11/28/2026, 5:40:04 PM","runs":6,"llm":true,"videos":[{"id":"vid-001","topic":"My AI Failed 7 Times","status":"live","artifacts":30}],"stats":[["Outlines found",5,"youtube"],["Scripts written",1,"spark"],["Thumbnail concepts",3,"drive"],["Short-form moments",12,"tiktok"],["Comments drafted",37,"youtube"],["Sponsor pitches",5,"mail"]],"waits":[],"log":[{"t":"17:39","agent":"cross-poster","action":"vid-001 · crosspost.md (sim)","st":"done"},{"t":"17:39","agent":"comment-replier","action":"vid-001 · comment-replies.md (llm)","st":"done"},{"t":"17:39","agent":"hook-trimmer","action":"vid-001 · hook-trims.md (sim)","st":"done"},{"t":"17:39","agent":"human","action":"approved — approve the upload (vid-001)","st":"approved"},{"t":"17:39","agent":"skilltree","action":"vid-001 is LIVE — published with your yes","st":"done"},{"t":"17:39","agent":"human","action":"approved — approve the shorts batch (vid-001)","st":"approved"},{"t":"17:39","agent":"upload-scheduler","action":"approve-upload gate — approve the upload (sim)","st":"wait"},{"t":"17:39","agent":"skilltree","action":"gate opened — approve the upload (vid-001)","st":"wait"},{"t":"17:39","agent":"export-checker","action":"vid-001 · export-check.md (sim)","st":"done"}],"wf":[{"dir":"ideas/","color":"#5aa2ff","files":[{"f":"outline-finder.md","owner":"Outline Finder","num":1,"dept":"ideas","steps":["Read **knowledge/your-voice.md**, the trend list and the audience questions.","Produce **5 video outlines**: working title, one-line promise, three beats each.","Every outline must be filmable by one human in one day.","Hand the list to Idea scorer. Never contact the human directly."],"guards":["No outline may promise something the channel cannot film.","One day of filming per outline, maximum."],"gate":null},{"f":"trend-finder.md","owner":"Trend Finder","num":2,"dept":"ideas","steps":["Scan formats that rose in the last 30 days in this niche.","Log **6 rising formats** with one line of evidence each.","Mark shelf life: weeks, months, or already dying.","Flag anything the channel already covered."],"guards":["No format chasing without evidence.","Skip anything with less than two weeks of shelf life left."],"gate":null},{"f":"comment-miner.md","owner":"Comment Miner","num":3,"dept":"ideas","steps":["Pull every question from the last 500 comments.","Cluster them into **8 themes**, biggest first.","Flag the 3 themes with real video potential.","Quote the comments verbatim — no paraphrasing."],"guards":["Never invent quotes.","Ignore spam and giveaways."],"gate":null},{"f":"competitor-watcher.md","owner":"Competitor Watcher","num":4,"dept":"ideas","steps":["Track the 12 channels in the niche sheet.","List what outperformed their median in the last 14 days.","Note the format, not just the topic.","Mark formats the channel should actively avoid."],"guards":["Watch formats, never copy topics.","Report flops too. No hiding."],"gate":null},{"f":"gap-finder.md","owner":"Gap Finder","num":5,"dept":"ideas","steps":["Cross the topic matrix with the format matrix.","Find **4 gaps** where demand beats supply.","Score each gap: demand evidence vs. effort to film.","Send the four to Idea scorer with the evidence attached."],"guards":["A gap without demand evidence is not a gap.","Never recommend a gap outside the channel promise."],"gate":null},{"f":"idea-scorer.md","owner":"Idea Scorer","num":6,"dept":"ideas","steps":["Take every outline from Outline finder and the gaps from Gap finder.","Score each 0-100 on demand, effort, freshness — weights 45/30/25.","Rank the list and mark the **top 3**.","Open the pick-video gate and stop. The human picks what gets filmed."],"guards":["Scores must show their math.","The human decides. The scorer only recommends."],"gate":"pick-video"}]},{"dir":"scripts/","color":"#f0883e","files":[{"f":"title-writer.md","owner":"Title Writer","num":7,"dept":"scripts","steps":["Read **knowledge/best-titles.md** and the outline the human approved.","Write **12 title candidates**, each under 60 characters.","Score every candidate against the channel's last 100 winners.","Send the top 3 to the human. **Never publish without a yes.**"],"guards":["No title may promise what the script does not pay off.","Title and thumbnail must not repeat the same words."],"gate":"approve-title"},{"f":"script-writer.md","owner":"Script Writer","num":8,"dept":"scripts","steps":["Turn the approved outline into a full script.","Keep sentences under **17 words**.","Add one pattern interrupt every 90 seconds.","Deliver it to the human as a draft — never as a final."],"guards":["Every claim must be checkable by Fact checker.","The draft stops at the gate. No filming notes until the yes."],"gate":"approve-script"},{"f":"hook-writer.md","owner":"Hook Writer","num":9,"dept":"scripts","steps":["Read the first 200 words of the approved script.","Write **5 hooks**, each under 15 seconds when read aloud.","Match each hook to the promise the title makes.","Mark the strongest one and wait for the human's yes."],"guards":["A hook that over-promises the video is banned.","No hooks longer than 15 seconds."],"gate":null},{"f":"story-editor.md","owner":"Story Editor","num":10,"dept":"scripts","steps":["Read the approved script and the retention notes.","Restructure into one narrative arc: setup, escalation, payoff.","Kill every tangent that does not serve the promise.","Emit **script-final** with a change log of what moved and why."],"guards":["Never change meaning, only structure.","Change log is mandatory."],"gate":null},{"f":"fact-checker.md","owner":"Fact Checker","num":11,"dept":"scripts","steps":["Extract every factual claim from script-final.","Verify each one against two independent sources.","Emit a table: claim, verdict (verified / flagged / unverifiable), source.","A script does not ship with an unresolved **flagged** claim."],"guards":["Two sources or the claim gets flagged.","Flag first, argue never."],"gate":null},{"f":"retention-editor.md","owner":"Retention Editor","num":12,"dept":"scripts","steps":["Model the watch curve for the script, section by section.","Mark the predicted drop-offs with timestamps.","Insert open loops before each predicted drop.","Demand the first 30 seconds be cut to **under 12 seconds** of setup."],"guards":["Open loops must be paid off.","No engagement bait that insults the viewer."],"gate":null},{"f":"caption-maker.md","owner":"Caption Maker","num":13,"dept":"scripts","steps":["Transcribe the final cut.","Match captions to the channel voice guide.","Break lines at **42 characters**, never mid-phrase.","Send one sample frame to the human for a yes."],"guards":["Never split a noun phrase across lines.","Reproduce the spoken words, not a paraphrase."],"gate":null}]},{"dir":"thumbnails/","color":"#b18aff","files":[{"f":"thumbnail-maker.md","owner":"Thumbnail Maker","num":14,"dept":"thumbnails","steps":["Read **knowledge/brand-look.md** and the approved title.","Design **3 concepts**: one face emotion, one object, text <= 4 words.","Write a ready-to-run AI image prompt for each concept.","Thumbnail and title must not repeat the same words."],"guards":["No red arrows. No shocked-face collage. Two colors maximum.","Text stays inside the brand palette."],"gate":null},{"f":"text-checker.md","owner":"Text Checker","num":15,"dept":"thumbnails","steps":["Take every thumbnail concept from Thumbnail maker.","Check text legibility at 120 px wide (mobile size).","Check contrast against the palette: ratio >= 4.5:1.","Reject any concept that fails, and say why in one line."],"guards":["Legibility beats cleverness, always.","One rejection reason per concept, no essays."],"gate":null},{"f":"frame-picker.md","owner":"Frame Picker","num":16,"dept":"thumbnails","steps":["Read script-final and mark the visually loud moments.","Propose **3 candidate frames per concept** with timecodes.","Prefer frames with the human mid-gesture, eyes visible.","Log the shortlist for the human to pick from."],"guards":["Frames with closed eyes are auto-rejected.","Never pick frames inside paid sponsor segments."],"gate":null},{"f":"paginator.md","owner":"Paginator","num":17,"dept":"thumbnails","steps":["Read script-final and split it into sections.","Draft **at least 6 chapters** with estimated timestamps.","Chapter names are plain language, no teasers.","First chapter must land before 0:10."],"guards":["No chapter named \"Intro\" or \"Outro\".","Minimum 6 chapters or the draft is rejected."],"gate":null},{"f":"ab-tester.md","owner":"Ab Tester","num":18,"dept":"thumbnails","steps":["Take the two strongest thumbnail concepts.","Plan the A/B test: variant A, variant B, 48-hour window.","Success metric: CTR delta of at least **1.5 points**.","Write down what happens to the loser: archive, not delete."],"guards":["One variable changes between A and B.","Tests run on the live upload only, after the human's yes."],"gate":null}]},{"dir":"editing/","color":"#37d9a0","files":[{"f":"rough-cutter.md","owner":"Rough Cutter","num":19,"dept":"editing","steps":["Load the raw take from Footage.","Assemble the segments in script-final order with timecodes.","Mark every segment that is missing or unusable.","Emit the assembly cut for Pause cutter."],"guards":["Never reorder the narrative the human approved.","Missing footage is flagged, never improvised."],"gate":null},{"f":"pause-cutter.md","owner":"Pause Cutter","num":20,"dept":"editing","steps":["Load the raw take from Footage.","Detect every silence longer than **0.4 seconds**.","Cut the silences, keep the natural breathing.","Export the tightened cut for the human to review first."],"guards":["Breathing and thinking pauses under 0.4s stay.","No cut inside a sponsor segment."],"gate":null},{"f":"b-roll-finder.md","owner":"B Roll Finder","num":21,"dept":"editing","steps":["Read the final script and list every visual noun.","Search the archive and the licensed library for matches.","Attach clips with exact timecodes.","Flag anything missing for the human."],"guards":["Licensed library only. No scraped footage.","Every flag is a question for the human, not a guess."],"gate":null},{"f":"music-picker.md","owner":"Music Picker","num":22,"dept":"editing","steps":["Read the mood map from script-final.","Propose **2 cleared tracks per mood** with timestamps.","Check both against the content-ID claims database.","Anything not cleared is rejected, no exceptions."],"guards":["Cleared tracks only — the claim database decides.","Volume under dialogue is decided by Sound balancer."],"gate":null},{"f":"sound-balancer.md","owner":"Sound Balancer","num":23,"dept":"editing","steps":["Load the tightened cut and the music picks.","Balance dialogue, music and SFX to the loudness plan.","Target **-14 LUFS** integrated, dialogue always dominant.","Emit the level sheet for the export checker."],"guards":["Dialogue is never masked by music.","No limiter crushing; fix levels, not plugins."],"gate":null},{"f":"caption-syncer.md","owner":"Caption Syncer","num":24,"dept":"editing","steps":["Take Caption maker's text and the final cut timing.","Sync every cue within **±80 ms** of speech.","Emit a valid .srt file and a spot-check list.","Verify the file parses before handing it off."],"guards":["Spot-check ten random cues before delivery.","A cue that drifts past 80 ms is a bug, not a style."],"gate":null}]},{"dir":"shorts/","color":"#f66f6f","files":[{"f":"clip-finder.md","owner":"Clip Finder","num":25,"dept":"shorts","steps":["Scan the final cut for emotionally loud moments.","Score each moment against the last 30 shorts.","Keep the **12 strongest** candidates.","Queue them for Clip cutter."],"guards":["Moments must stand alone without the full video.","No moment inside the sponsor segment."],"gate":null},{"f":"clip-cutter.md","owner":"Clip Cutter","num":26,"dept":"shorts","steps":["Take Clip finder's candidates in order.","Reframe to **9:16** with the speaker centered.","Add captions and trending audio from the approved list.","Export 10 shorts and wait for the human's yes."],"guards":["Nothing posts until the human approves the batch.","Captions follow the 42-character rule."],"gate":"approve-shorts"},{"f":"hook-trimmer.md","owner":"Hook Trimmer","num":27,"dept":"shorts","steps":["Take each approved short's first three seconds.","Rewrite the opener as one line under **12 words**.","Cut the trim into the short plan with new timecodes.","Flag any short that loses meaning when trimmed."],"guards":["Three seconds, hard ceiling.","Meaning beats speed — flagged shorts go back to Clip cutter."],"gate":null},{"f":"vertical-reframer.md","owner":"Vertical Reframer","num":28,"dept":"shorts","steps":["Plan the 9:16 reframe for every approved short.","Center the speaker; track the gesture, not the face box.","Check captions against the 9:16 safe zone.","Emit reframe notes with per-short crop windows."],"guards":["Nothing important inside 12% of any edge.","Captions never overlap the UI zones."],"gate":null},{"f":"trend-sniffer.md","owner":"Trend Sniffer","num":29,"dept":"shorts","steps":["Match the approved shorts against rising formats.","Flag the two with the best format fit.","Flag mismatches honestly — the plan changes or the short waits.","Report to the human with the evidence."],"guards":["No trend chasing without evidence.","A mismatch is reported, never forced."],"gate":null}]},{"dir":"publishing/","color":"#e8c542","files":[{"f":"description-writer.md","owner":"Description Writer","num":30,"dept":"publishing","steps":["Write the description: hook line, 3-sentence summary, chapters, links.","First line must work as a search snippet.","Include the disclosure line when sponsors are attached.","Tags: 12 maximum, no bait tags outside the topic."],"guards":["No links the human has not approved.","Sponsor disclosure is mandatory, never optional."],"gate":null},{"f":"chapters-writer.md","owner":"Chapters Writer","num":31,"dept":"publishing","steps":["Take Paginator's draft and the final cut timing.","Re-time every chapter against the real timeline.","Require **6+ chapters**, first before 0:10.","Emit the final chapter list in upload format."],"guards":["Chapters parse cleanly — tested, not assumed.","Names stay plain language."],"gate":null},{"f":"end-screen-setter.md","owner":"End Screen Setter","num":32,"dept":"publishing","steps":["Plan end screens: one subscribe prompt, two videos.","Place them in the last 20 seconds, clear of captions.","Pick videos that continue the same promise.","Emit the placement map with timecodes."],"guards":["End screens never cover captions or faces.","Two video elements maximum plus the subscribe prompt."],"gate":null},{"f":"export-checker.md","owner":"Export Checker","num":33,"dept":"publishing","steps":["Run the export checklist on the final cut.","Verify: fps constant, loudness -14 LUFS, captions file attached.","Verify chapters parse and the thumbnail is under 2 MB.","All green, or the export bounces back with reasons."],"guards":["One failed line bounces the whole export.","No \"probably fine\" — check or fail."],"gate":null},{"f":"upload-scheduler.md","owner":"Upload Scheduler","num":34,"dept":"publishing","steps":["Assemble the upload package: title, description, chapters, thumb.","Schedule the premiere at the audience's best hour.","Queue the community-tab announcement.","**Nothing goes live without the human's yes.**"],"guards":["Publish is disabled until the gate turns green.","The package matches the approved title, word for word."],"gate":"approve-upload"},{"f":"comment-replier.md","owner":"Comment Replier","num":35,"dept":"publishing","steps":["Draft replies to the first **37 comments** after launch.","Sort into buckets: question, praise, correction, troll.","Corrections get checked against Fact checker before drafting.","Trolls are flagged, never answered."],"guards":["Nothing posts without the human's yes.","The voice guide applies to every reply."],"gate":null},{"f":"cross-poster.md","owner":"Cross Poster","num":36,"dept":"publishing","steps":["Wait for the human's approval on each short.","Post to TikTok and Instagram Reels at the best hour.","Log engagement back into Analytics.","Report what flopped. **No hiding.**"],"guards":["Platform rules checked per post.","The flop report is mandatory, with numbers."],"gate":null}]},{"dir":"sponsors/","color":"#fb7185","files":[{"f":"brand-finder.md","owner":"Brand Finder","num":37,"dept":"sponsors","steps":["Read **knowledge/sponsor-rules.md** first.","Find **5 brands** whose product the audience actually uses.","Score fit: audience match, budget class, past sponsor behavior.","Check every brand against the banned list."],"guards":["Banned categories are rejected before scoring.","No brand the audience has publicly rejected."],"gate":null},{"f":"pitch-writer.md","owner":"Pitch Writer","num":38,"dept":"sponsors","steps":["Draft a one-page pitch for the top two brands.","Lead with audience data, not with follower counts.","Name the integration format and the CPM floor from the rules.","**Every deal is the human's yes. Send nothing yourself.**"],"guards":["The draft never leaves the building unsigned.","Numbers come from Analytics, not from memory."],"gate":"approve-sponsor"},{"f":"contract-reader.md","owner":"Contract Reader","num":39,"dept":"sponsors","steps":["Extract: term length, usage rights, exclusivity, kill fee.","Flag every clause that conflicts with the sponsor rules.","Summarize in plain language on one page.","Hand the summary to the human before anything is signed."],"guards":["Exclusivity beyond 30 days is flagged.","The human signs. The agent only reads."],"gate":null},{"f":"deal-tracker.md","owner":"Deal Tracker","num":40,"dept":"sponsors","steps":["Keep the pipeline table: brand, stage, value, next action, date.","Update stages after every human decision.","Flag deals idle for more than 14 days.","Publish the table to the human every morning."],"guards":["No stage changes without a logged decision.","Idle deals get flagged, never dropped silently."],"gate":null},{"f":"invoice-chaser.md","owner":"Invoice Chaser","num":41,"dept":"sponsors","steps":["Watch the ledger: every deal gets an invoice date.","Send reminders at **+7 and +14 days** overdue.","Log every reminder with a timestamp.","Escalate to the human at +21 days."],"guards":["Tone stays polite, always.","Escalation at +21 days is a rule, not a judgment call."],"gate":null}]}],"totals":{"agents":41,"gates":8,"tasksDone":7,"artifacts":41}};</script>
+<script>
+'use strict';
+/* ================= icon set ================= */
+const ICONS={
+spark:'<svg viewBox="0 0 24 24" fill="none" stroke="#e8825a" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="8.2"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="8.2" transform="rotate(315 12 12)"/></svg>',
+youtube:'<svg viewBox="0 0 24 24"><rect x="1.8" y="5.4" width="20.4" height="13.2" rx="3.6" fill="#FF0033"/><path d="M10 8.8l5.6 3.2L10 15.2z" fill="#fff"/></svg>',
+bars:'<svg viewBox="0 0 24 24"><rect x="3" y="13.4" width="4.6" height="7.4" rx="1.7" fill="#f59e0b"/><rect x="9.7" y="8.4" width="4.6" height="12.4" rx="1.7" fill="#fbbf3b"/><rect x="16.4" y="3" width="4.6" height="17.8" rx="1.7" fill="#f0883e"/></svg>',
+notion:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.4" fill="#f4f6f9"/><path d="M8.1 16.9V7.1l1.9-.2 5.9 8.7V7h2v9.9l-2 .3-5.8-8.5v8z" fill="#0b0d12"/></svg>',
+drive:'<svg viewBox="0 0 24 24"><path d="M8.9 3.2h6.2l6.4 11.1h-6.2z" fill="#ffcf48"/><path d="M8.9 3.2L2.5 14.3l3.1 5.4 6.4-11.1z" fill="#11a861"/><path d="M5.6 19.7h12.8l3.1-5.4H8.7z" fill="#4688f4"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.6" width="6" height="11" rx="3" fill="#cbd5e1" stroke="none"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.8" x2="12" y2="21.2"/></svg>',
+mail:'<svg viewBox="0 0 24 24"><path d="M3.1 19.2V5.8L12 12.7l8.9-6.9v13.4h-3.7v-7.3L12 15.5l-5.2-3.6v7.3z" fill="#ea4335"/></svg>',
+stripe:'<svg viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4" fill="#635bff"/><text x="12" y="16.8" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13.5" fill="#fff">S</text></svg>',
+slack:'<svg viewBox="0 0 24 24"><rect x="9.7" y="2.8" width="3.1" height="8.6" rx="1.55" fill="#36c5f0"/><rect x="11.2" y="12.6" width="3.1" height="8.6" rx="1.55" fill="#2eb67d"/><rect x="2.8" y="11.2" width="8.6" height="3.1" rx="1.55" fill="#e01e5a"/><rect x="12.6" y="9.7" width="8.6" height="3.1" rx="1.55" fill="#ecb22e"/></svg>',
+tiktok:'<svg viewBox="0 0 24 24"><path d="M15.2 3c.3 2.3 1.8 3.9 4.3 4.2v3c-1.7 0-3.2-.5-4.3-1.4v6.4c0 3.3-2.3 5.6-5.4 5.6-2.9 0-5.2-2.2-5.2-5.1 0-3 2.6-5.4 5.8-5v3.1c-1.5-.4-2.7.5-2.7 1.9 0 1.2.9 2.1 2.2 2.1 1.4 0 2.4-1.1 2.4-2.7V3z" fill="#25f4ee" transform="translate(-1 -.5)"/><path d="M15.2 3c.3 2.3 1.8 3.9 4.3 4.2v3c-1.7 0-3.2-.5-4.3-1.4v6.4c0 3.3-2.3 5.6-5.4 5.6-2.9 0-5.2-2.2-5.2-5.1 0-3 2.6-5.4 5.8-5v3.1c-1.5-.4-2.7.5-2.7 1.9 0 1.2.9 2.1 2.2 2.1 1.4 0 2.4-1.1 2.4-2.7V3z" fill="#fe2c55" transform="translate(1 .5)"/><path d="M15.2 3c.3 2.3 1.8 3.9 4.3 4.2v3c-1.7 0-3.2-.5-4.3-1.4v6.4c0 3.3-2.3 5.6-5.4 5.6-2.9 0-5.2-2.2-5.2-5.1 0-3 2.6-5.4 5.8-5v3.1c-1.5-.4-2.7.5-2.7 1.9 0 1.2.9 2.1 2.2 2.1 1.4 0 2.4-1.1 2.4-2.7V3z" fill="#fff"/></svg>',
+instagram:'<svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" fill="none" stroke="url(#igGrad)" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#igGrad)" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.35" fill="url(#igGrad)"/></svg>',
+doc:'<svg viewBox="0 0 24 24"><rect x="4" y="2.4" width="16" height="19.2" rx="2.6" fill="#4285f4"/><path d="M8 8.2h8M8 11.7h8M8 15.2h5.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>',
+calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"><rect x="3.6" y="4.6" width="16.8" height="16.4" rx="2.6"/><path d="M3.6 9.2h16.8"/><path d="M8.1 2.7v3.5M15.9 2.7v3.5"/></svg>',
+music:'<svg viewBox="0 0 24 24"><path d="M9.2 18.3V6.1l9.6-2.4v11.7" fill="none" stroke="#cbd5e1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="18.4" r="2.55" fill="#cbd5e1"/><circle cx="16.3" cy="15.5" r="2.55" fill="#cbd5e1"/></svg>',
+scissors:'<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"><circle cx="5.8" cy="6.6" r="2.6"/><circle cx="5.8" cy="17.4" r="2.6"/><path d="M8.1 8.1L20 18.4M8.1 15.9L20 5.6"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="#37d9a0" stroke-width="1.8"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H20v15.4H6.6A2.6 2.6 0 0 0 4 21z"/><path d="M4 18.4A2.6 2.6 0 0 1 6.6 15.8H20"/></svg>',
+palette:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#b18aff" stroke-width="1.8"/><circle cx="8.8" cy="9.2" r="1.4" fill="#b18aff"/><circle cx="14.3" cy="7.8" r="1.4" fill="#f0883e"/><circle cx="16.2" cy="13.2" r="1.4" fill="#37d9a0"/></svg>'
+};
+const icon=n=>ICONS[n]||'';
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
+
+/* ================= real data (injected by `node skilltree.js dashboard`) ================= */
+const ST=window.__ST__||{generatedAt:'(no data — run node skilltree.js init && node skilltree.js run, then dashboard)',runs:0,llm:false,videos:[],stats:[],waits:[],log:[],wf:[],totals:{agents:41,gates:8,tasksDone:0,artifacts:0}};
+
+function toastMsg(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastMsg._h);toastMsg._h=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function copyText(s){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(s).then(()=>toastMsg('copied: '+s),()=>fallbackCopy(s));
+  }else fallbackCopy(s);
+}
+function fallbackCopy(s){
+  const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');toastMsg('copied: '+s);}catch(e){toastMsg(s);}
+  ta.remove();
+}
+
+/* ================= departments / tree data ================= */
+const DEPTS={
+ideas:{n:'01',name:'Ideas',hex:'#5aa2ff',angle:215,agents:[['Outline finder','youtube'],['Trend finder','bars'],['Comment miner','youtube']],more:3,extra:['Idea scorer','Competitor watcher','Gap finder']},
+scripts:{n:'02',name:'Scripts',hex:'#f0883e',angle:270,agents:[['Title writer','spark'],['Hook writer','spark']],more:5,extra:['Script writer','Story editor','Caption maker','Fact checker','Retention editor']},
+thumbs:{n:'03',name:'Thumbnails',hex:'#b18aff',angle:325,agents:[['Thumbnail maker','drive'],['A/B tester','youtube'],['Text checker','doc']],more:2,extra:['Frame picker','Paginator']},
+edit:{n:'04',name:'Editing',hex:'#37d9a0',angle:10,agents:[['Pause cutter','scissors'],['B-roll finder','drive']],more:4,extra:['Rough cutter','Music picker','Sound balancer','Caption syncer']},
+shorts:{n:'05',name:'Shorts',hex:'#f66f6f',angle:100,agents:[['Clip finder','youtube'],['Clip cutter','music']],more:3,extra:['Hook trimmer','Vertical reframer','Trend sniffer']},
+pub:{n:'06',name:'Publishing',hex:'#e8c542',angle:145,agents:[['Description writer','spark'],['Upload scheduler','youtube'],['Comment replier','youtube']],more:4,extra:['End screen setter','Export checker','Cross-poster','Chapters writer']},
+spon:{n:'07',name:'Sponsors',hex:'#fb7185',angle:185,agents:[['Brand finder','stripe'],['Pitch writer','mail'],['Invoice chaser','stripe']],more:2,extra:['Deal tracker','Contract reader']},
+know:{n:'08',name:'Knowledge',hex:'#c9d4e3',angle:55,items:[['Your voice','mic'],['Best titles so far','bars'],['Brand look','palette'],['Sponsor rules','book']]}
+};
+const ORDER=['ideas','scripts','thumbs','edit','shorts','pub','spon','know'];
+const CHIPS=[['YouTube','youtube'],['Analytics','bars'],['Footage','drive'],['Your voice','mic'],['Calendar','calendar'],['Inbox','mail'],['Payments','stripe'],['Team chat','slack']];
+const CONNECTED=[['YouTube','youtube'],['Analytics','bars'],['Drive','drive'],['Your voice','mic'],['Claude','spark'],['Notion','notion'],['Gmail','mail'],['Stripe','stripe'],['Docs','doc'],['Slack','slack'],['TikTok','tiktok'],['Instagram','instagram']];
+
+/* ================= static sections ================= */
+document.getElementById('chips').innerHTML=CHIPS.map(([t,i])=>`<span class="chip">${icon(i)}${t}</span>`).join('');
+document.getElementById('conn').innerHTML=CONNECTED.map(([t,i])=>`<span class="ct" title="${t}" aria-label="${t}">${icon(i)}</span>`).join('');
+
+/* ================= department cards ================= */
+function cardHTML(d){
+  const rows=(d.items||d.agents).map(([nm,ic])=>`<div class="arow">${icon(ic)}<span>${nm}</span></div>`).join('');
+  const head=`<div class="dept-head"><span class="dept-dot"></span><span class="dept-name">${d.name.toUpperCase()}</span></div>`;
+  const sub=d.items?`<div class="dept-cap">read by all 41</div>`:`<div class="dept-count">${d.agents.length+d.more} agents</div>`;
+  const more=d.items?'':`<div class="amore">+${d.more} more agents</div>`;
+  return head+sub+rows+more;
+}
+ORDER.forEach(k=>{
+  const el=document.getElementById('card-'+k);
+  el.innerHTML=cardHTML(DEPTS[k]);
+  el.addEventListener('click',()=>{stopAuto();setDept(active===k?null:k)});
+});
+
+/* ================= 02 stats (real) ================= */
+document.getElementById('stats').innerHTML=ST.stats.map(([l,v,i])=>`<div class="stat"><div class="lab">${l}</div><div class="val" data-v="${v}">0</div><span class="sic">${icon(i)}</span></div>`).join('');
+document.getElementById('statsCap').textContent=ST.videos&&ST.videos.length
+  ?ST.videos.map(v=>`${v.id} [${v.status}] "${v.topic.length>44?v.topic.slice(0,44)+'…':v.topic}" · ${v.artifacts} artifacts`).join('  ·  ')
+  :'no videos yet — approve the pick-video gate and run again';
+
+/* ================= 03 waits (real) ================= */
+const waitsEl=document.getElementById('waits');
+if(ST.waits.length){
+  waitsEl.innerHTML=ST.waits.map(w=>`<div class="wait urgent"><div class="t">${w.label}</div><div class="c">${w.detail}</div><span class="wic">${icon('calendar')}</span><div class="cmd" data-cmd="${w.cmd}" title="click to copy">${w.cmd}${w.video?' ('+w.video+')':''}</div></div>`).join('');
+  waitsEl.querySelectorAll('.cmd').forEach(el=>el.addEventListener('click',()=>copyText(el.dataset.cmd)));
+}else{
+  waitsEl.innerHTML=`<div class="allclear">${icon('book')}All gates clear ✓<span class="sub">Every branch is done or running free. Run the pipeline again to open the next set of gates.</span></div>`;
+}
+
+/* ================= 04 agent log (real) ================= */
+const logRows=document.getElementById('logRows');
+const badge=document.getElementById('logBadge');
+const badgeTxt=document.getElementById('logBadgeTxt');
+function statusHTML(st){
+  if(st==='done')return'<span class="ls done"><span class="dot"></span>done</span>';
+  if(st==='approved')return'<span class="ls approved"><span class="dot"></span>approved ✓</span>';
+  return'<span class="ls wait"><span class="dot"></span>waiting for you</span>';
+}
+logRows.innerHTML=ST.log.map(e=>`<div class="lrow"><span class="lt">${e.t}</span><span class="la">${e.agent}</span><span class="lx">${e.action}</span>${statusHTML(e.st)}</div>`).join('')
+  ||'<div class="lrow"><span class="lt">--:--</span><span class="la">skilltree</span><span class="lx">no entries yet — run the pipeline</span></div>';
+const waitingCount=ST.waits.length;
+badge.classList.toggle('ok',waitingCount===0);
+badgeTxt.textContent=waitingCount?`${waitingCount} waiting on you`:'all clear ✓';
+
+/* ================= 05 workflows (real files) ================= */
+const wfGrid=document.getElementById('wfGrid');
+wfGrid.innerHTML=ST.wf.map(col=>`<div class="wf-col"><div class="wf-dir" style="color:${col.color}">${col.dir}</div>${col.files.map(f=>`<button class="wf-file" data-f="${f.f}">${f.f}</button>`).join('')}</div>`).join('')
+  ||'<div class="wf-col"><div class="wf-dir">no workflow files found</div></div>';
+const modal=document.getElementById('modal');
+function openWF(f){
+  const col=ST.wf.find(c=>c.files.some(x=>x.f===f));
+  const d=col&&col.files.find(x=>x.f===f);
+  if(!d)return;
+  document.getElementById('modalTitle').textContent=f;
+  const tag=document.getElementById('modalTag');
+  tag.textContent=col.dir;
+  tag.style.background=col.color+'24';
+  tag.style.color=col.color;
+  document.getElementById('modalMeta').textContent=`agent ${String(d.num).padStart(2,'0')} of 41 · owner: ${d.owner} · reads this file before every run · reports to you${d.gate?` · stops at the "${d.gate}" gate`:''}`;
+  document.getElementById('modalSteps').innerHTML=d.steps.map(s=>`<li>${s}</li>`).join('');
+  const gh=document.getElementById('modalGh'),gu=document.getElementById('modalGuards');
+  if(d.guards&&d.guards.length){gh.style.display='block';gu.style.display='flex';gu.innerHTML=d.guards.map(s=>`<li>${s}</li>`).join('');}
+  else{gh.style.display='none';gu.style.display='none';}
+  document.getElementById('modalFoot').textContent=d.gate
+    ?'This agent stops at the human gate. Nothing proceeds without your yes.'
+    :'One of 41 documented workflows · the human approves every result.';
+  modal.classList.add('open');
+}
+wfGrid.addEventListener('click',e=>{const b=e.target.closest('.wf-file');if(b)openWF(b.dataset.f)});
+document.getElementById('modalX').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+/* ================= footer ================= */
+document.getElementById('footMeta').textContent=
+  `generated ${ST.generatedAt} · pipeline run #${ST.runs||0} · ${ST.totals.artifacts} artifacts · ${ST.totals.tasksDone} gates passed · ${ST.totals.agents} agents · ${ST.totals.gates} human gates · llm ${ST.llm?'on':'off'}`;
+
+/* ================= tree geometry ================= */
+const wrap=document.getElementById('treeWrap');
+const canvas=document.getElementById('tree');
+const ctx=canvas.getContext('2d');
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let W=0,H=0,DPR=1,R=0,CX=0,CY=0;
+const GEO={},PARTS=[],NEB=[];
+let nodes={},labels={};
+
+function buildBranch(key,rnd){
+  const d=DEPTS[key];
+  const ang=d.angle*Math.PI/180;
+  const r0=R*0.10, rTip=R*(0.34+rnd()*0.12);
+  const curve=(rnd()-0.5)*0.22;
+  const pt=t=>{const r=r0+(rTip-r0)*t;const a=ang+curve*Math.sin(t*Math.PI);return[CX+Math.cos(a)*r,CY+Math.sin(a)*r]};
+  const segs=[],dots=[];
+  let prev=pt(0);
+  for(let i=1;i<=26;i++){const p=pt(i/26);segs.push([prev[0],prev[1],p[0],p[1],1.1]);prev=p;}
+  for(let i=0;i<5;i++){const p=pt(0.15+rnd()*0.8);dots.push([p[0],p[1],0.8+rnd()*1.3]);}
+  function twig(q,a,len,depth){
+    const steps=6+(rnd()*5|0);let cur=q;const bend=(rnd()-0.5)*0.9;
+    for(let i=1;i<=steps;i++){const u=i/steps;
+      const nx=cur[0]+Math.cos(a+bend*u)*len/steps,ny=cur[1]+Math.sin(a+bend*u)*len/steps;
+      segs.push([cur[0],cur[1],nx,ny,0.8]);cur=[nx,ny];
+      if(i===steps-2&&depth<3)dots.push([nx,ny,0.7+rnd()*0.9]);
+    }
+    dots.push([cur[0],cur[1],1+rnd()*1.5]);
+    if(depth<3){
+      twig(cur,a+(0.28+rnd()*0.24)*(rnd()>0.5?1:-1),len*0.62,depth+1);
+      twig(cur,a+(0.28+rnd()*0.24)*(rnd()>0.5?1:-1),len*0.5,depth+1);
+    }
+  }
+  [0.24+rnd()*0.08,0.38+rnd()*0.08,0.52+rnd()*0.08,0.66+rnd()*0.08,0.8+rnd()*0.06].forEach(s=>{
+    const p=pt(s);const dir=ang+curve*Math.sin(s*Math.PI);
+    dots.push([p[0],p[1],0.9+rnd()*0.9]);
+    twig(p,dir+(0.3+rnd()*0.35)*(rnd()>0.5?1:-1),R*(0.085+rnd()*0.05),0);
+  });
+  dots.push([prev[0],prev[1],1.6+rnd()*0.8]);
+  GEO[key]={segs,dots,pt,rTip,ang,curve};
+}
+function buildGeometry(){
+  for(const k of ORDER)buildBranch(k,mulberry32(k.length*7919+DEPTS[k].n.charCodeAt(1)));
+  NEB.length=0;
+  const nr=mulberry32(4242);
+  for(let i=0;i<230;i++){
+    const a=nr()*Math.PI*2;const r=Math.min(0.32*R,Math.abs(nr()*nr())*0.42*R);
+    NEB.push({x:CX+Math.cos(a)*r,y:CY+Math.sin(a)*r,r:0.4+nr()*1.1,ph:nr()*6.28,sp:0.6+nr()*1.4,b:0.25+nr()*0.5});
+  }
+  PARTS.length=0;
+  const pr=mulberry32(999);
+  for(const k of ORDER)for(let i=0;i<8;i++)PARTS.push({key:k,u0:pr(),dur:3+pr()*4,size:1.4+pr()*1.2});
+}
+
+function buildOverlays(){
+  Object.values(nodes).forEach(e=>e.remove());Object.values(labels).forEach(e=>e.remove());
+  nodes={};labels={};
+  const gr=mulberry32(7777);
+  const ghosts=wrap.querySelectorAll('.ghost');ghosts.forEach(e=>e.remove());
+  const names=[];ORDER.forEach(k=>{const d=DEPTS[k];(d.agents||[]).forEach(a=>names.push([a[0],k]));(d.extra||[]).forEach(n=>names.push([n,k]))});
+  for(let i=names.length-1;i>0;i--){const j=gr()*(i+1)|0;[names[i],names[j]]=[names[j],names[i]]}
+  names.slice(0,30).forEach(([nm,k])=>{
+    const e=document.createElement('span');e.className='ghost';e.textContent=nm;e.dataset.dept=k;
+    const a=gr()*Math.PI*2;const r=R*(0.15+gr()*0.36);
+    e.style.left=Math.max(12,Math.min(W-12,CX+Math.cos(a)*r))+'px';
+    e.style.top=Math.max(10,Math.min(H-10,CY+Math.sin(a)*r))+'px';
+    if(active===k)e.classList.add('on');
+    wrap.insertBefore(e,canvas);
+  });
+  for(const k of ORDER){
+    const d=DEPTS[k],g=GEO[k];
+    const a2=g.ang, tip=g.pt(1);
+    const n=document.createElement('button');n.className='gnode'+(active===k?' on':'');n.textContent=d.n;n.style.setProperty('--c',d.hex);
+    n.style.left=tip[0]+'px';n.style.top=tip[1]+'px';n.setAttribute('aria-label',d.name);
+    n.addEventListener('click',ev=>{ev.stopPropagation();stopAuto();setDept(active===k?null:k)});
+    wrap.appendChild(n);nodes[k]=n;
+    const l=document.createElement('span');l.className='glabel'+(active===k?' on':'');l.textContent=d.name;l.style.setProperty('--c',d.hex);
+    let lr=g.rTip+R*0.16;
+    const setPos=()=>{l.style.left=(CX+Math.cos(a2)*lr)+'px';l.style.top=(CY+Math.sin(a2)*lr)+'px'};
+    setPos();
+    wrap.appendChild(l);labels[k]=l;
+    const hw=l.offsetWidth/2+4,hh=l.offsetHeight/2+3,nr=19;let guard=0;
+    while(guard++<10&&Math.abs(parseFloat(l.style.left)-tip[0])<hw+nr&&Math.abs(parseFloat(l.style.top)-tip[1])<hh+nr){
+      lr+=14;setPos();
+    }
+    l.style.left=Math.max(hw,Math.min(W-hw,parseFloat(l.style.left)))+'px';
+    l.style.top=Math.max(hh,Math.min(H-hh,parseFloat(l.style.top)))+'px';
+    l.addEventListener('click',ev=>{ev.stopPropagation();stopAuto();setDept(active===k?null:k)});
+  }
+}
+function resize(){
+  const rct=wrap.getBoundingClientRect();
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=rct.width;H=rct.height;CX=W/2;CY=H/2;R=Math.min(W,H)*0.5;
+  canvas.width=W*DPR;canvas.height=H*DPR;
+  buildGeometry();buildOverlays();
+}
+
+/* ================= spotlight ================= */
+let active=null;
+function setDept(k){
+  active=k;
+  for(const key of ORDER){
+    const c=document.getElementById('card-'+key);
+    c.classList.toggle('on',key===k);
+    if(nodes[key])nodes[key].classList.toggle('on',key===k);
+    if(labels[key])labels[key].classList.toggle('on',key===k);
+  }
+  wrap.querySelectorAll('.ghost').forEach(g=>g.classList.toggle('on',g.dataset.dept===k));
+}
+let autoTimer=setInterval(()=>{
+  const cy=['scripts','thumbs','edit','shorts','spon','pub','ideas','know'];
+  setDept(cy[ai++%cy.length]);
+},4300);
+let ai=0;
+function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}}
+wrap.addEventListener('pointerdown',stopAuto,{once:false});
+
+/* ================= canvas draw loop ================= */
+function draw(now){
+  const t=now*0.001;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  ctx.strokeStyle='rgba(148,163,184,.08)';ctx.setLineDash([2,7]);
+  ctx.beginPath();ctx.arc(CX,CY,R*0.5,0,6.29);ctx.stroke();
+  ctx.restore();
+  for(const p of NEB){
+    const a=p.b*(0.45+0.55*Math.sin(t*p.sp+p.ph))*(active?0.55:1);
+    ctx.globalAlpha=Math.max(0,a);
+    ctx.fillStyle='#e6edf7';
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();
+  }
+  for(const k of ORDER){
+    const g=GEO[k],d=DEPTS[k];
+    const isAct=active===k,dimmed=active&&active!==k;
+    const col=isAct?d.hex:'#dfe7f2';
+    ctx.strokeStyle=col;
+    ctx.globalAlpha=isAct?0.95:dimmed?0.10:0.5;
+    for(const s of g.segs){
+      ctx.lineWidth=s[4];
+      ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[2],s[3]);ctx.stroke();
+    }
+    ctx.globalAlpha=isAct?1:dimmed?0.12:0.75;
+    ctx.fillStyle=col;
+    if(isAct){ctx.shadowBlur=9;ctx.shadowColor=d.hex}
+    for(const dt of g.dots){
+      ctx.beginPath();ctx.arc(dt[0],dt[1],dt[2],0,6.29);ctx.fill();
+    }
+    ctx.shadowBlur=0;
+  }
+  for(const p of PARTS){
+    if(active&&p.key!==active)continue;
+    const u=((t/p.dur)+p.u0)%1;
+    const pos=GEO[p.key].pt(0.08+u*0.92);
+    const a=Math.sin(u*Math.PI)*(active?1:0.65);
+    ctx.globalAlpha=a;ctx.fillStyle=active?DEPTS[p.key].hex:'#ffffff';
+    if(active){ctx.shadowBlur=10;ctx.shadowColor=DEPTS[p.key].hex}
+    ctx.beginPath();ctx.arc(pos[0],pos[1],p.size,0,6.29);ctx.fill();
+    ctx.shadowBlur=0;
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+
+/* ================= count-up stats ================= */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  io.unobserve(e.target);
+  const v=+e.target.dataset.v,t0=performance.now();
+  (function step(n){const p=Math.min(1,(n-t0)/950);e.target.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+}),{threshold:0.2,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.stat .val').forEach(el=>io.observe(el));
+
+/* ================= boot ================= */
+resize();
+setDept('scripts');
+window.addEventListener('resize',resize);
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

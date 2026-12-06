@@ -1,0 +1,801 @@
+{
+  "version": 1,
+  "createdAt": 1795887491804,
+  "runs": 6,
+  "settings": {
+    "channelTheme": "practical AI automation for solo creators"
+  },
+  "counters": {
+    "outlinesFound": 5,
+    "trendsLogged": 6,
+    "themesFound": 8,
+    "channelsTracked": 12,
+    "gapsFound": 4,
+    "brandsFound": 5,
+    "remindersSent": 2,
+    "claimsChecked": 9,
+    "thumbnailConcepts": 3,
+    "pausesCut": 14,
+    "brollClips": 9,
+    "tracksCleared": 2,
+    "momentsFound": 12,
+    "commentsDrafted": 37
+  },
+  "channel": {
+    "done": [
+      "outline-finder",
+      "trend-finder",
+      "comment-miner",
+      "competitor-watcher",
+      "gap-finder",
+      "idea-scorer",
+      "brand-finder",
+      "pitch-writer",
+      "contract-reader",
+      "deal-tracker",
+      "invoice-chaser"
+    ],
+    "outlines": {
+      "file": "output/channel/outlines.md",
+      "agent": "outline-finder",
+      "at": 1795887502062,
+      "via": "llm"
+    },
+    "trends": {
+      "file": "output/channel/trends.md",
+      "agent": "trend-finder",
+      "at": 1795887502063,
+      "via": "sim"
+    },
+    "questions": {
+      "file": "output/channel/questions.md",
+      "agent": "comment-miner",
+      "at": 1795887502063,
+      "via": "sim"
+    },
+    "competitors": {
+      "file": "output/channel/competitors.md",
+      "agent": "competitor-watcher",
+      "at": 1795887502063,
+      "via": "sim"
+    },
+    "gaps": {
+      "file": "output/channel/gaps.md",
+      "agent": "gap-finder",
+      "at": 1795887502063,
+      "via": "sim"
+    },
+    "scored": {
+      "file": "output/channel/scored.md",
+      "agent": "idea-scorer",
+      "at": 1795887502064,
+      "via": "sim"
+    },
+    "brands": {
+      "file": "output/channel/brands.md",
+      "agent": "brand-finder",
+      "at": 1795887502064,
+      "via": "sim"
+    },
+    "pitch": {
+      "file": "output/channel/pitch.md",
+      "agent": "pitch-writer",
+      "at": 1795887504978,
+      "via": "llm"
+    },
+    "contract": {
+      "file": "output/channel/contract.md",
+      "agent": "contract-reader",
+      "at": 1795887552690,
+      "via": "sim"
+    },
+    "deals": {
+      "file": "output/channel/deals.md",
+      "agent": "deal-tracker",
+      "at": 1795887552690,
+      "via": "sim"
+    },
+    "invoices": {
+      "file": "output/channel/invoices.md",
+      "agent": "invoice-chaser",
+      "at": 1795887552690,
+      "via": "sim"
+    }
+  },
+  "videos": [
+    {
+      "id": "vid-001",
+      "topic": "My AI Failed 7 Times",
+      "status": "live",
+      "createdAt": 1795887509046,
+      "artifacts": {
+        "titles": {
+          "file": "output/vid-001/titles.md",
+          "agent": "title-writer",
+          "at": 1795887516843,
+          "via": "llm"
+        },
+        "script": {
+          "file": "output/vid-001/script.md",
+          "agent": "script-writer",
+          "at": 1795887529305,
+          "via": "llm"
+        },
+        "hooks": {
+          "file": "output/vid-001/hooks.md",
+          "agent": "hook-writer",
+          "at": 1795887554335,
+          "via": "llm"
+        },
+        "script-final": {
+          "file": "output/vid-001/script-final.md",
+          "agent": "story-editor",
+          "at": 1795887554336,
+          "via": "sim"
+        },
+        "fact-check": {
+          "file": "output/vid-001/fact-check.md",
+          "agent": "fact-checker",
+          "at": 1795887554336,
+          "via": "sim"
+        },
+        "retention-notes": {
+          "file": "output/vid-001/retention-notes.md",
+          "agent": "retention-editor",
+          "at": 1795887554336,
+          "via": "sim"
+        },
+        "captions": {
+          "file": "output/vid-001/captions.md",
+          "agent": "caption-maker",
+          "at": 1795887554336,
+          "via": "sim"
+        },
+        "thumb-brief": {
+          "file": "output/vid-001/thumb-brief.md",
+          "agent": "thumbnail-maker",
+          "at": 1795887557648,
+          "via": "llm"
+        },
+        "text-check": {
+          "file": "output/vid-001/text-check.md",
+          "agent": "text-checker",
+          "at": 1795887557649,
+          "via": "sim"
+        },
+        "frames": {
+          "file": "output/vid-001/frames.md",
+          "agent": "frame-picker",
+          "at": 1795887557649,
+          "via": "sim"
+        },
+        "chapters-draft": {
+          "file": "output/vid-001/chapters-draft.md",
+          "agent": "paginator",
+          "at": 1795887557649,
+          "via": "sim"
+        },
+        "ab-plan": {
+          "file": "output/vid-001/ab-plan.md",
+          "agent": "ab-tester",
+          "at": 1795887557649,
+          "via": "sim"
+        },
+        "description": {
+          "file": "output/vid-001/description.md",
+          "agent": "description-writer",
+          "at": 1795887564357,
+          "via": "llm"
+        },
+        "rough-cut": {
+          "file": "output/vid-001/rough-cut.md",
+          "agent": "rough-cutter",
+          "at": 1795887570640,
+          "via": "sim"
+        },
+        "edl": {
+          "file": "output/vid-001/edl.md",
+          "agent": "pause-cutter",
+          "at": 1795887570641,
+          "via": "sim"
+        },
+        "broll": {
+          "file": "output/vid-001/broll.md",
+          "agent": "b-roll-finder",
+          "at": 1795887570641,
+          "via": "sim"
+        },
+        "music": {
+          "file": "output/vid-001/music.md",
+          "agent": "music-picker",
+          "at": 1795887570641,
+          "via": "sim"
+        },
+        "sound": {
+          "file": "output/vid-001/sound.md",
+          "agent": "sound-balancer",
+          "at": 1795887570641,
+          "via": "sim"
+        },
+        "srt": {
+          "file": "output/vid-001/srt.md",
+          "agent": "caption-syncer",
+          "at": 1795887570641,
+          "via": "sim"
+        },
+        "clips": {
+          "file": "output/vid-001/clips.md",
+          "agent": "clip-finder",
+          "at": 1795887577045,
+          "via": "llm"
+        },
+        "shorts-plan": {
+          "file": "output/vid-001/shorts-plan.md",
+          "agent": "clip-cutter",
+          "at": 1795887577046,
+          "via": "sim"
+        },
+        "reframe-notes": {
+          "file": "output/vid-001/reframe-notes.md",
+          "agent": "vertical-reframer",
+          "at": 1795887577046,
+          "via": "sim"
+        },
+        "shorts-trends": {
+          "file": "output/vid-001/shorts-trends.md",
+          "agent": "trend-sniffer",
+          "at": 1795887577046,
+          "via": "sim"
+        },
+        "chapters-final": {
+          "file": "output/vid-001/chapters-final.md",
+          "agent": "chapters-writer",
+          "at": 1795887577046,
+          "via": "sim"
+        },
+        "endscreens": {
+          "file": "output/vid-001/endscreens.md",
+          "agent": "end-screen-setter",
+          "at": 1795887577047,
+          "via": "sim"
+        },
+        "export-check": {
+          "file": "output/vid-001/export-check.md",
+          "agent": "export-checker",
+          "at": 1795887577047,
+          "via": "sim"
+        },
+        "upload-plan": {
+          "file": "output/vid-001/upload-plan.md",
+          "agent": "upload-scheduler",
+          "at": 1795887577047,
+          "via": "sim"
+        },
+        "hook-trims": {
+          "file": "output/vid-001/hook-trims.md",
+          "agent": "hook-trimmer",
+          "at": 1795887581058,
+          "via": "sim"
+        },
+        "comment-replies": {
+          "file": "output/vid-001/comment-replies.md",
+          "agent": "comment-replier",
+          "at": 1795887598405,
+          "via": "llm"
+        },
+        "crosspost": {
+          "file": "output/vid-001/crosspost.md",
+          "agent": "cross-poster",
+          "at": 1795887598406,
+          "via": "sim"
+        }
+      },
+      "done": [
+        "title-writer",
+        "script-writer",
+        "hook-writer",
+        "story-editor",
+        "fact-checker",
+        "retention-editor",
+        "caption-maker",
+        "thumbnail-maker",
+        "text-checker",
+        "frame-picker",
+        "paginator",
+        "ab-tester",
+        "description-writer",
+        "rough-cutter",
+        "pause-cutter",
+        "b-roll-finder",
+        "music-picker",
+        "sound-balancer",
+        "caption-syncer",
+        "clip-finder",
+        "clip-cutter",
+        "vertical-reframer",
+        "trend-sniffer",
+        "chapters-writer",
+        "end-screen-setter",
+        "export-checker",
+        "upload-scheduler",
+        "hook-trimmer",
+        "comment-replier",
+        "cross-poster"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pick-video",
+      "type": "pick-video",
+      "video": null,
+      "status": "approved",
+      "label": "Pick the next video",
+      "detail": "Idea scorer ranked every outline. Approve to film the recommended one.",
+      "createdAt": 1795887502064,
+      "decidedAt": 1795887509046,
+      "recommendation": "My AI Failed 7 Times"
+    },
+    {
+      "id": "approve-sponsor",
+      "type": "approve-sponsor",
+      "video": null,
+      "status": "approved",
+      "label": "Approve the sponsor pitch",
+      "detail": "Every deal is your yes. The draft never sends itself.",
+      "createdAt": 1795887504978,
+      "decidedAt": 1795887552660
+    },
+    {
+      "id": "approve-title@vid-001",
+      "type": "approve-title",
+      "video": "vid-001",
+      "status": "approved",
+      "label": "Pick the title",
+      "detail": "12 candidates scored. Approving takes the top-ranked candidate.",
+      "createdAt": 1795887516843,
+      "decidedAt": 1795887552660
+    },
+    {
+      "id": "approve-script@vid-001",
+      "type": "approve-script",
+      "video": "vid-001",
+      "status": "approved",
+      "label": "Approve the script draft",
+      "detail": "The full script, delivered as a draft. Nothing gets filmed until you yes it.",
+      "createdAt": 1795887529305,
+      "decidedAt": 1795887552660
+    },
+    {
+      "id": "record@vid-001",
+      "type": "record",
+      "video": "vid-001",
+      "status": "approved",
+      "label": "You hit record",
+      "detail": "Approve when the footage is actually on the camera card. Editing waits for this.",
+      "createdAt": 1795887564357,
+      "decidedAt": 1795887570607
+    },
+    {
+      "id": "approve-shorts@vid-001",
+      "type": "approve-shorts",
+      "video": "vid-001",
+      "status": "approved",
+      "label": "Approve the shorts batch",
+      "detail": "10 shorts planned. Approving lets them go to cross-posting later.",
+      "createdAt": 1795887577046,
+      "decidedAt": 1795887581026
+    },
+    {
+      "id": "approve-upload@vid-001",
+      "type": "approve-upload",
+      "video": "vid-001",
+      "status": "approved",
+      "label": "Approve the upload",
+      "detail": "The final gate. Publishing is disabled until this is green.",
+      "createdAt": 1795887577047,
+      "decidedAt": 1795887581026
+    }
+  ],
+  "log": [
+    {
+      "ts": 1795887598406,
+      "t": "17:39",
+      "agent": "cross-poster",
+      "action": "vid-001 · crosspost.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887598405,
+      "t": "17:39",
+      "agent": "comment-replier",
+      "action": "vid-001 · comment-replies.md (llm)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887581058,
+      "t": "17:39",
+      "agent": "hook-trimmer",
+      "action": "vid-001 · hook-trims.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887581026,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — approve the upload (vid-001)",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887581026,
+      "t": "17:39",
+      "agent": "skilltree",
+      "action": "vid-001 is LIVE — published with your yes",
+      "status": "done"
+    },
+    {
+      "ts": 1795887581026,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — approve the shorts batch (vid-001)",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887577047,
+      "t": "17:39",
+      "agent": "upload-scheduler",
+      "action": "approve-upload gate — approve the upload (sim)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887577047,
+      "t": "17:39",
+      "agent": "skilltree",
+      "action": "gate opened — approve the upload (vid-001)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887577047,
+      "t": "17:39",
+      "agent": "export-checker",
+      "action": "vid-001 · export-check.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887577047,
+      "t": "17:39",
+      "agent": "end-screen-setter",
+      "action": "vid-001 · endscreens.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887577046,
+      "t": "17:39",
+      "agent": "chapters-writer",
+      "action": "vid-001 · chapters-final.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887577046,
+      "t": "17:39",
+      "agent": "trend-sniffer",
+      "action": "vid-001 · shorts-trends.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887577046,
+      "t": "17:39",
+      "agent": "vertical-reframer",
+      "action": "vid-001 · reframe-notes.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887577046,
+      "t": "17:39",
+      "agent": "clip-cutter",
+      "action": "approve-shorts gate — approve the shorts batch (sim)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887577046,
+      "t": "17:39",
+      "agent": "skilltree",
+      "action": "gate opened — approve the shorts batch (vid-001)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887577045,
+      "t": "17:39",
+      "agent": "clip-finder",
+      "action": "vid-001 · clips.md (llm)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570641,
+      "t": "17:39",
+      "agent": "caption-syncer",
+      "action": "vid-001 · srt.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570641,
+      "t": "17:39",
+      "agent": "sound-balancer",
+      "action": "vid-001 · sound.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570641,
+      "t": "17:39",
+      "agent": "music-picker",
+      "action": "vid-001 · music.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570641,
+      "t": "17:39",
+      "agent": "b-roll-finder",
+      "action": "vid-001 · broll.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570641,
+      "t": "17:39",
+      "agent": "pause-cutter",
+      "action": "vid-001 · edl.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570640,
+      "t": "17:39",
+      "agent": "rough-cutter",
+      "action": "vid-001 · rough-cut.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887570607,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — you hit record (vid-001)",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887564357,
+      "t": "17:39",
+      "agent": "skilltree",
+      "action": "gate opened — you hit record (vid-001)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887564357,
+      "t": "17:39",
+      "agent": "description-writer",
+      "action": "vid-001 · description.md (llm)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887557649,
+      "t": "17:39",
+      "agent": "ab-tester",
+      "action": "vid-001 · ab-plan.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887557649,
+      "t": "17:39",
+      "agent": "paginator",
+      "action": "vid-001 · chapters-draft.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887557649,
+      "t": "17:39",
+      "agent": "frame-picker",
+      "action": "vid-001 · frames.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887557649,
+      "t": "17:39",
+      "agent": "text-checker",
+      "action": "vid-001 · text-check.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887557648,
+      "t": "17:39",
+      "agent": "thumbnail-maker",
+      "action": "vid-001 · thumb-brief.md (llm)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887554336,
+      "t": "17:39",
+      "agent": "caption-maker",
+      "action": "vid-001 · captions.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887554336,
+      "t": "17:39",
+      "agent": "retention-editor",
+      "action": "vid-001 · retention-notes.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887554336,
+      "t": "17:39",
+      "agent": "fact-checker",
+      "action": "vid-001 · fact-check.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887554336,
+      "t": "17:39",
+      "agent": "story-editor",
+      "action": "vid-001 · script-final.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887554335,
+      "t": "17:39",
+      "agent": "hook-writer",
+      "action": "vid-001 · hooks.md (llm)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887552690,
+      "t": "17:39",
+      "agent": "invoice-chaser",
+      "action": "invoices.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887552690,
+      "t": "17:39",
+      "agent": "deal-tracker",
+      "action": "deals.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887552690,
+      "t": "17:39",
+      "agent": "contract-reader",
+      "action": "contract.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887552660,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — approve the script draft (vid-001)",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887552660,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — pick the title (vid-001)",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887552660,
+      "t": "17:39",
+      "agent": "human",
+      "action": "approved — approve the sponsor pitch",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887529305,
+      "t": "17:38",
+      "agent": "script-writer",
+      "action": "approve-script gate — approve the script draft (llm)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887529305,
+      "t": "17:38",
+      "agent": "skilltree",
+      "action": "gate opened — approve the script draft (vid-001)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887516843,
+      "t": "17:38",
+      "agent": "title-writer",
+      "action": "approve-title gate — pick the title (llm)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887516843,
+      "t": "17:38",
+      "agent": "skilltree",
+      "action": "gate opened — pick the title (vid-001)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887509046,
+      "t": "17:38",
+      "agent": "human",
+      "action": "approved — pick the next video",
+      "status": "approved"
+    },
+    {
+      "ts": 1795887509046,
+      "t": "17:38",
+      "agent": "skilltree",
+      "action": "video created — \"Untitled experiment\" (vid-001)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887504978,
+      "t": "17:38",
+      "agent": "pitch-writer",
+      "action": "approve-sponsor gate — approve the sponsor pitch (llm)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887504978,
+      "t": "17:38",
+      "agent": "skilltree",
+      "action": "gate opened — approve the sponsor pitch",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887502064,
+      "t": "17:38",
+      "agent": "brand-finder",
+      "action": "brands.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887502064,
+      "t": "17:38",
+      "agent": "idea-scorer",
+      "action": "pick-video gate — pick the next video (sim)",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887502064,
+      "t": "17:38",
+      "agent": "skilltree",
+      "action": "gate opened — pick the next video",
+      "status": "wait"
+    },
+    {
+      "ts": 1795887502063,
+      "t": "17:38",
+      "agent": "gap-finder",
+      "action": "gaps.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887502063,
+      "t": "17:38",
+      "agent": "competitor-watcher",
+      "action": "competitors.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887502063,
+      "t": "17:38",
+      "agent": "comment-miner",
+      "action": "questions.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887502063,
+      "t": "17:38",
+      "agent": "trend-finder",
+      "action": "trends.md (sim)",
+      "status": "done"
+    },
+    {
+      "ts": 1795887502063,
+      "t": "17:38",
+      "agent": "outline-finder",
+      "action": "outlines.md (llm)",
+      "status": "done"
+    }
+  ]
+}
